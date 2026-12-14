@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Фан-сайт Minecraft — світ пригод, будівництва та творчості.">
+  <title>Minecraft — твій світ пригод</title>
+  <style>
+    :root {
+      --bg: #101810;
+      --panel: rgba(25, 42, 27, .88);
+      --panel2: #213b27;
+      --text: #f1f7ed;
+      --muted: #c2d1bd;
+      --green: #7bd34b;
+      --lime: #b7f36b;
+      --orange: #ffb34d;
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--text);
+      background: radial-gradient(circle at 80% 5%, #355b32 0, transparent 28%),
+                  linear-gradient(135deg, #0b120d, #172719 55%, #101810);
+      line-height: 1.6;
+    }
+    body.light {
+      --bg: #eef7e9; --panel: rgba(255,255,255,.9); --panel2: #e1f0d8;
+      --text: #1d2b1d; --muted: #526650; --green: #347c27; --lime: #5c9c2c;
+      --shadow: 0 18px 50px rgba(31,70,25,.12);
+      background: linear-gradient(135deg, #edf7e7, #dcefd3);
+    }
+    .wrap { width: min(1100px, 92%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+      background: rgba(10,18,11,.78); border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    body.light header { background: rgba(255,255,255,.82); border-color: #d5e5ce; }
+    nav { min-height: 68px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .logo { font-weight: 900; letter-spacing: 1px; font-size: 1.1rem; color: var(--lime); }
+    .navlinks { display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+    a { color: inherit; text-decoration:none; }
+    .navlinks a { color: var(--muted); font-size:.94rem; }
+    .navlinks a:hover { color: var(--lime); }
+    button, .button {
+      border:0; border-radius:10px; padding:12px 17px; cursor:pointer; font-weight:800;
+      background:var(--green); color:#10200e; transition:.2s; display:inline-block;
+    }
+    button:hover, .button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    .hero { padding:78px 0 65px; display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center; }
+    .tag { color:var(--lime); font-weight:800; text-transform:uppercase; letter-spacing:2px; font-size:.78rem; }
+    h1 { font-size:clamp(2.5rem, 6vw, 5rem); line-height:1.02; margin:14px 0 20px; letter-spacing:-2px; }
+    h1 span { color:var(--lime); }
+    .hero p { color:var(--muted); font-size:1.12rem; max-width:580px; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+    .secondary { background:transparent; border:1px solid var(--green); color:var(--text); }
+    .pixel-art {
+      min-height:330px; display:grid; place-items:center; border-radius:28px;
+      background:linear-gradient(145deg, #6caa42, #294b2c 55%, #182c20);
+      box-shadow:var(--shadow); position:relative; overflow:hidden; isolation:isolate;
+    }
+    .pixel-art:before { content:""; position:absolute; inset:auto -10% -28% -10%; height:55%;
+      background:repeating-linear-gradient(90deg,#64472c 0 42px,#795536 42px 84px);
+      transform:skewY(-8deg); z-index:-1; }
+    .cube { font-size:clamp(7rem, 17vw, 12rem); filter:drop-shadow(12px 18px 0 rgba(0,0,0,.22)); animation:float 3s ease-in-out infinite; }
+    .spark { position:absolute; font-size:2rem; }
+    .s1 {top:15%;left:16%}.s2 {top:24%;right:16%}.s3 {bottom:24%;right:20%}
+    @keyframes float { 50% { transform:translateY(-12px) rotate(2deg); } }
+    section { padding:58px 0; }
+    .section-head { text-align:center; margin-bottom:30px; }
+    h2 { font-size:clamp(1.8rem,4vw,2.7rem); margin:0 0 8px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:var(--panel); border:1px solid rgba(160,210,140,.16); border-radius:18px; padding:23px; box-shadow:var(--shadow); }
+    .card .emoji { font-size:2.4rem; }
+    .card h3 { margin:10px 0 6px; }
+    .card p { color:var(--muted); margin:0; }
+    .wide { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; }
+    .fact { background:var(--panel2); border-radius:18px; padding:25px; }
+    .fact strong { color:var(--lime); }
+    .quiz { max-width:700px; margin:auto; }
+    .question { font-size:1.15rem; font-weight:800; margin:0 0 15px; }
+    .answers { display:grid; gap:10px; }
+    .answers button { text-align:left; background:var(--panel2); color:var(--text); border:1px solid rgba(160,210,140,.2); }
+    .answers button:hover { border-color:var(--lime); }
+    #result { min-height:28px; color:var(--lime); font-weight:800; margin-top:14px; }
+    footer { border-top:1px solid rgba(160,210,140,.2); padding:25px 0; color:var(--muted); text-align:center; }
+    @media(max-width:760px) {
+      .hero,.wide { grid-template-columns:1fr; }
+      .hero { padding-top:48px; }
+      .pixel-art { min-height:250px; }
+      .cards { grid-template-columns:1fr; }
+      nav { padding:12px 0; align-items:flex-start; }
+      .navlinks { gap:12px; justify-content:flex-end; }
+      .navlinks a { font-size:.85rem; }
+    }
+    @media(max-width:430px) { nav { flex-direction:column; } .navlinks { justify-content:flex-start; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="#home">▣ MINECRAFT FAN</a>
+        <div class="navlinks">
+          <a href="#about">Про гру</a>
+          <a href="#worlds">Світи</a>
+          <a href="#quiz">Мінітест</a>
+          <button id="themeBtn" class="secondary" type="button" aria-label="Змінити тему">☀ Тема</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div>
+        <div class="tag">Твоя пригода починається тут</div>
+        <h1>Створи свій <span>власний світ.</span></h1>
+        <p>Minecraft — це місце, де уява стає реальністю. Будуй неймовірні споруди, досліджуй таємничі місця й вирушай назустріч пригодам!</p>
+        <div class="hero-actions">
+          <a class="button" href="#worlds">Дослідити світ</a>
+          <a class="button secondary" href="#quiz">Перевірити себе</a>
+        </div>
+      </div>
+      <div class="pixel-art" aria-label="Піксельна ілюстрація трав'яного блоку">
+        <span class="spark s1">✦</span><span class="spark s2">☁</span><span class="spark s3">✧</span>
+        <div class="cube">🟩</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><h2>Що таке Minecraft?</h2><p>Гра, у якій ти сам обираєш правила своєї пригоди.</p></div>
+        <div class="wide">
+          <div class="fact">
+            <h3>⛏️ Будуй без обмежень</h3>
+            <p>Використовуй різні блоки, щоб створювати будинки, міста, ферми та цілі фантастичні світи.</p>
+          </div>
+          <div class="fact">
+            <h3>🧭 Досліджуй і виживай</h3>
+            <p>Мандруй різними біомами, збирай ресурси, знаходь скарби та будь готовий до несподіванок.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="worlds">
+      <div class="wrap">
+        <div class="section-head"><h2>Обери свій стиль гри</h2><p>У Minecraft кожен може знайти щось цікаве.</p></div>
+        <div class="cards">
+          <article class="card"><div class="emoji">🏡</div><h3>Творчість</h3><p>Будуй усе, що підказує фантазія. Ресурси не закінчуються, а можливості майже безмежні.</p></article>
+          <article class="card"><div class="emoji">🛡️</div><h3>Виживання</h3><p>Збирай матеріали, створюй інструменти, облаштовуй прихисток і досліджуй небезпечні місця.</p></article>
+          <article class="card"><div class="emoji">🌋</div><h3>Пригоди</h3><p>Вирушай у подорожі, відкривай нові локації та проходь випробування разом із друзями.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="wrap">
+        <div class="section-head"><h2>Мінітест Minecraft</h2><p>Перевір, чи добре ти знаєш гру!</p></div>
+        <div class="card quiz">
+          <p class="question" id="question">Який матеріал найчастіше використовують для створення факела?</p>
+          <div class="answers" id="answers">
+            <button type="button" data-correct="false">Алмаз</button>
+            <button type="button" data-correct="true">Вугілля</button>
+            <button type="button" data-correct="false">Золото</button>
+          </div>
+          <div id="result" role="status" aria-live="polite"></div>
+          <button type="button" id="nextBtn" class="secondary" style="margin-top:8px">Наступне питання →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Minecraft Fan Page · Навчальний проєкт з інформатики</div></footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      themeBtn.textContent = document.body.classList.contains('light') ? '🌙 Тема' : '☀ Тема';
+    });
+
+    const questions = [
+      { q: 'Який матеріал найчастіше використовують для створення факела?', a: ['Алмаз', 'Вугілля', 'Золото'], correct: 1 },
+      { q: 'Яка істота вибухає, коли наближається до гравця?', a: ['Кріпер', 'Корова', 'Сніговик'], correct: 0 },
+      { q: 'У якому вимірі можна знайти дракона Краю?', a: ['Незер', 'Звичайний світ', 'Край'], correct: 2 }
+    ];
+    let current = 0;
+    function renderQuestion() {
+      const item = questions[current];
+      document.getElementById('question').textContent = item.q;
+      const answers = document.getElementById('answers');
+      answers.innerHTML = '';
+      item.a.forEach((answer, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = answer;
+        btn.addEventListener('click', () => {
+          document.getElementById('result').textContent =
+            index === item.correct ? 'Правильно! Чудова робота! 🎉' : 'Не зовсім! Спробуй наступне питання.';
+          [...answers.children].forEach(b => b.disabled = true);
+        });
+        answers.appendChild(btn);
+      });
+      document.getElementById('result').textContent = '';
+    }
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      current = (current + 1) % questions.length;
+      renderQuestion();
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
